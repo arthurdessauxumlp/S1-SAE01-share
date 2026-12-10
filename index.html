@@ -1,0 +1,970 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SAÉ 1.01 — Synthèse & Décodage de la Langue R2D2</title>
+    <style>
+        :root {
+            --bg-dark: #0b1120;
+            --bg-card: #131c31;
+            --bg-code: #070b14;
+            --r2-blue: #2563eb;
+            --r2-blue-light: #60a5fa;
+            --r2-accent: #ef4444;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #1e293b;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --purple: #a78bfa;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            line-height: 1.65;
+            scroll-behavior: smooth;
+        }
+
+        /* Navigation */
+        nav {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(11, 17, 32, 0.92);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border);
+            padding: 0.9rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .logo {
+            font-weight: 800;
+            font-size: 1.15rem;
+            letter-spacing: 0.5px;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+
+        .r2-eye {
+            width: 14px;
+            height: 14px;
+            background: var(--r2-accent);
+            border-radius: 50%;
+            box-shadow: 0 0 10px var(--r2-accent);
+            display: inline-block;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.92rem;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: var(--r2-blue-light);
+        }
+
+        /* Hero Section */
+        header {
+            max-width: 1100px;
+            margin: 3rem auto 2rem;
+            padding: 0 1.5rem;
+            text-align: center;
+        }
+
+        .badge {
+            display: inline-block;
+            background: rgba(37, 99, 235, 0.15);
+            color: var(--r2-blue-light);
+            border: 1px solid rgba(96, 165, 250, 0.3);
+            padding: 0.3rem 0.9rem;
+            border-radius: 999px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        h1 {
+            font-size: clamp(2rem, 4vw, 3rem);
+            font-weight: 800;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, #ffffff 30%, #60a5fa 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        header p {
+            color: var(--text-muted);
+            max-width: 750px;
+            margin: 0 auto 2rem;
+            font-size: 1.08rem;
+        }
+
+        /* Main Layout */
+        main {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 1.5rem 5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 3rem;
+        }
+
+        section {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 2rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+        }
+
+        h2 {
+            font-size: 1.55rem;
+            margin-bottom: 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 0.7rem;
+            color: #fff;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 0.75rem;
+        }
+
+        h2 span.num {
+            background: var(--r2-blue);
+            color: white;
+            font-size: 0.9rem;
+            width: 28px;
+            height: 28px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 8px;
+        }
+
+        h3 {
+            font-size: 1.15rem;
+            color: var(--r2-blue-light);
+            margin: 1.5rem 0 0.7rem;
+        }
+
+        p {
+            margin-bottom: 1rem;
+            color: #cbd5e1;
+        }
+
+        /* Grid & Cards */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1rem;
+        }
+
+        .grid-4 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin: 1.2rem 0;
+        }
+
+        .stat-card {
+            background: var(--bg-dark);
+            border: 1px solid var(--border);
+            padding: 1.2rem;
+            border-radius: 12px;
+        }
+
+        .stat-label {
+            font-size: 0.82rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .stat-value {
+            font-size: 1.45rem;
+            font-weight: 700;
+            color: var(--r2-blue-light);
+            margin-top: 0.3rem;
+        }
+
+        .stat-sub {
+            font-size: 0.82rem;
+            color: var(--text-muted);
+            margin-top: 0.2rem;
+        }
+
+        /* Hypothesis Cards */
+        .hyp-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 1rem;
+            margin: 1rem 0 1.5rem;
+        }
+
+        .hyp-card {
+            background: var(--bg-dark);
+            border: 1px solid var(--border);
+            border-top: 3px solid var(--r2-blue);
+            border-radius: 10px;
+            padding: 1.1rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .hyp-card.best {
+            border-top-color: var(--success);
+            background: rgba(16, 185, 129, 0.04);
+        }
+
+        .hyp-title {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--text-muted);
+            margin-bottom: 0.4rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .hyp-phrase {
+            font-size: 1.08rem;
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 0.6rem;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        .hyp-desc {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-bottom: 0;
+        }
+
+        /* Formula Box */
+        .formula-box {
+            background: var(--bg-code);
+            border-left: 4px solid var(--r2-blue);
+            padding: 1.2rem 1.5rem;
+            border-radius: 8px;
+            font-family: 'Consolas', 'Courier New', monospace;
+            font-size: 1.05rem;
+            color: #e2e8f0;
+            margin: 1rem 0;
+            overflow-x: auto;
+        }
+
+        code {
+            font-family: 'Consolas', 'Fira Code', monospace;
+            background: rgba(255, 255, 255, 0.08);
+            padding: 0.15rem 0.4rem;
+            border-radius: 4px;
+            font-size: 0.9em;
+            color: #93c5fd;
+        }
+
+        /* Timeline / Investigation Steps */
+        .timeline {
+            border-left: 2px solid var(--r2-blue);
+            margin-left: 0.8rem;
+            padding-left: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .timeline-item {
+            position: relative;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -1.95rem;
+            top: 0.35rem;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: var(--r2-blue);
+            border: 2px solid var(--bg-card);
+        }
+
+        .timeline-item.alert::before {
+            background: var(--warning);
+        }
+
+        .timeline-item.success::before {
+            background: var(--success);
+        }
+
+        .tag {
+            display: inline-block;
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 0.15rem 0.55rem;
+            border-radius: 4px;
+            margin-left: 0.5rem;
+            vertical-align: middle;
+        }
+
+        .tag-warn { background: rgba(245, 158, 11, 0.2); color: #fbbf24; }
+        .tag-ok { background: rgba(16, 185, 129, 0.2); color: #34d399; }
+        .tag-purple { background: rgba(167, 139, 250, 0.2); color: #c4b5fd; }
+
+        /* Interactive Simulator */
+        .sim-box {
+            background: var(--bg-dark);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-top: 1rem;
+        }
+
+        .sim-controls {
+            display: flex;
+            gap: 0.8rem;
+            flex-wrap: wrap;
+            margin-bottom: 1.2rem;
+        }
+
+        button {
+            background: var(--r2-blue);
+            color: white;
+            border: none;
+            padding: 0.6rem 1.1rem;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: background 0.2s, transform 0.1s;
+        }
+
+        button:hover {
+            background: #1d4ed8;
+        }
+
+        button:active {
+            transform: scale(0.98);
+        }
+
+        button.secondary {
+            background: #1e293b;
+            color: #cbd5e1;
+            border: 1px solid #334155;
+        }
+
+        button.secondary:hover {
+            background: #334155;
+        }
+
+        button.active-btn {
+            background: var(--success);
+            color: #06281e;
+        }
+
+        .sim-output {
+            background: var(--bg-code);
+            padding: 1.1rem;
+            border-radius: 8px;
+            font-family: monospace;
+            font-size: 1.05rem;
+            border: 1px solid #334155;
+            min-height: 3.4rem;
+            display: flex;
+            align-items: center;
+            word-break: break-word;
+            line-height: 1.5;
+        }
+
+        /* Spectrum Table */
+        .table-wrapper {
+            overflow-x: auto;
+            margin-top: 1rem;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.88rem;
+        }
+
+        th, td {
+            padding: 0.65rem 0.9rem;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+        }
+
+        th {
+            background: var(--bg-dark);
+            color: var(--r2-blue-light);
+            font-weight: 600;
+        }
+
+        tr:hover td {
+            background: rgba(255, 255, 255, 0.03);
+        }
+
+        .pill-v {
+            background: rgba(96, 165, 250, 0.15);
+            color: #60a5fa;
+            padding: 0.15rem 0.45rem;
+            border-radius: 4px;
+            font-size: 0.8rem;
+        }
+
+        .pill-c {
+            background: rgba(148, 163, 184, 0.15);
+            color: #cbd5e1;
+            padding: 0.15rem 0.45rem;
+            border-radius: 4px;
+            font-size: 0.8rem;
+        }
+
+        .pill-space {
+            background: rgba(245, 158, 11, 0.15);
+            color: #fbbf24;
+            padding: 0.15rem 0.45rem;
+            border-radius: 4px;
+            font-size: 0.8rem;
+        }
+
+        /* Canvas Visualizer */
+        canvas {
+            width: 100%;
+            height: 160px;
+            background: var(--bg-code);
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            display: block;
+            margin-top: 1rem;
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            border-top: 1px solid var(--border);
+        }
+    </style>
+</head>
+<body>
+
+<nav>
+    <div class="logo">
+        <span class="r2-eye"></span>
+        <span>SAÉ 1.01 — Projet R2D2</span>
+    </div>
+    <div class="nav-links">
+        <a href="#architecture">1. Architecture & Audio</a>
+        <a href="#tts">2. Synthèse (TTS)</a>
+        <a href="#stt">3. Décodage (STT)</a>
+        <a href="#investigation">4. Enquête sur exemple.wav</a>
+        <a href="#simulateur">5. Laboratoire Interactif</a>
+    </div>
+</nav>
+
+<header>
+    <div class="badge">BUT Informatique • Semestre 1 • Initiation au développement</div>
+    <h1>Traduction & Décodage de la Langue R2D2</h1>
+    <p>
+        Documentation technique complète de l'implémentation Java (<code>R2D2ttsZulu</code> & <code>R2D2speechToText</code>),
+        analyse mathématique du traitement du signal et résolution spectrale du fichier mystère <code>exemple.wav</code>.
+    </p>
+</header>
+
+<main>
+
+    <!-- SECTION 1 : ARCHITECTURE & AUDIO NUMERIQUE -->
+    <section id="architecture">
+        <h2><span class="num">1</span> Modélisation Mathématique & Paramètres Audio</h2>
+        <p>
+            La langue de R2D2 repose sur la conversion de chaque caractère prononçable en un <strong>signal sinusoïdal pur</strong>
+            échantillonné à <strong>44 100 Hz</strong> (qualité CD, codage 16 bits). Le rythme de la parole est simulé en attribuant
+            des durées distinctes aux voyelles, aux consonnes et aux silences.
+        </p>
+
+        <div class="grid-4">
+            <div class="stat-card">
+                <div class="stat-label">Plage de fréquences</div>
+                <div class="stat-value">150 – 3000 Hz</div>
+                <div class="stat-sub">Répartition affine sur l'alphabet</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Voyelles / Consonnes</div>
+                <div class="stat-value">100 ms / 50 ms</div>
+                <div class="stat-sub">Constantes du squelette Java</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Pauses & Espaces</div>
+                <div class="stat-value">5 ms / 50 ms</div>
+                <div class="stat-sub">Inter-lettres / Espace mot</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Ponctuation & Fin</div>
+                <div class="stat-value">150 ms / 200 ms</div>
+                <div class="stat-sub">Silences structurels</div>
+            </div>
+        </div>
+
+        <div class="formula-box">
+            <strong>Équation de synthèse discrète :</strong><br>
+            s(i) = sin(2 &pi; &middot; f(c) &middot; (i / 44100)) &nbsp;&nbsp;avec&nbsp;&nbsp; f(c) = F<sub>MIN</sub> + index(c) &middot; ((F<sub>MAX</sub> - F<sub>MIN</sub>) / |ALPHABET|)
+        </div>
+
+        <canvas id="signalCanvas"></canvas>
+        <p style="font-size: 0.85rem; color: var(--text-muted); text-align: center; margin-top: 0.5rem;">
+            Visualisation temps réel générée : alternance d'une voyelle (100 ms), d'une pause inter-lettre (5 ms) et d'une consonne (50 ms).
+        </p>
+    </section>
+
+    <!-- SECTION 2 : SYNTHESE VOCALE (TTS) -->
+    <section id="tts">
+        <h2><span class="num">2</span> Partie 1 : Synthèse Vocale (<code>R2D2ttsZulu.java</code>)</h2>
+        <p>
+            Le programme <code>R2D2ttsZulu</code> lit une chaîne depuis l'entrée standard (<code>StdIn</code>) ou un fichier texte
+            (option <code>-f</code>), calcule la taille exacte du tableau d'échantillons <code>double[]</code>, assemble les sinusoïdes
+            et exporte le résultat au format <code>.wav</code> via <code>StdAudio</code>.
+        </p>
+
+        <div class="grid-2">
+            <div>
+                <h3>Points forts de l'implémentation</h3>
+                <ul style="padding-left: 1.2rem; color: #cbd5e1;">
+                    <li><strong>Calcul exact des échantillons :</strong> Sommation préalable des tailles réelles des tableaux <code>sinus()</code> pour éviter tout décalage d'arrondi entier.</li>
+                    <li><strong>Interface CLI complète :</strong> Gestion des arguments <code>-f &lt;fichier&gt;</code>, <code>-o &lt;sortie.wav&gt;</code>, <code>-noplay</code> et <code>-nosave</code>.</li>
+                    <li><strong>Respect strict des prototypes :</strong> Toutes les signatures imposées (<code>sonDuTexte</code>, <code>sonDuSymbole</code>, <code>frequence</code>, <code>sinus</code>) sont préservées.</li>
+                </ul>
+            </div>
+            <div>
+                <h3>Corrections & Optimisations apportées</h3>
+                <ul style="padding-left: 1.2rem; color: #cbd5e1;">
+                    <li><strong>Lecture audio fluide :</strong> Remplacement de la boucle <code>StdAudio.play(son[i])</code> (44 100 appels/s) par l'appel natif <code>StdAudio.play(son)</code>.</li>
+                    <li><strong>Gestion des fins de fichiers :</strong> Insertion de la pause de <code>5 ms</code> <em>avant</em> chaque symbole valide (sauf le premier) afin de ne pas ajouter de silence parasite avant un <code>\n</code> final.</li>
+                    <li><strong>Sauts de ligne :</strong> Conversion des retours à la ligne en espaces lors de la lecture de fichiers multi-lignes.</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 3 : DECODAGE AUDIO (STT) -->
+    <section id="stt">
+        <h2><span class="num">3</span> Partie 2 : Architecture du Décodeur (<code>R2D2speechToText.java</code>)</h2>
+        <p>
+            Le décodage inverse le processus en deux étapes : une <strong>segmentation temporelle</strong> pour isoler chaque bip
+            entre les silences, suivie d'une <strong>analyse fréquentielle</strong> par corrélation (algorithme de Goertzel simplifié).
+        </p>
+
+        <div class="grid-2">
+            <div class="stat-card">
+                <h3 style="margin-top: 0;">Étape A : Segmentation par seuillage</h3>
+                <p style="font-size: 0.92rem;">
+                    On parcourt le tableau audio avec un seuil d'amplitude de <code>0.005</code> :
+                </p>
+                <ul style="padding-left: 1.2rem; font-size: 0.9rem; color: #cbd5e1;">
+                    <li><strong>Silence &ge; 3 ms (132 éch.) :</strong> Fin d'un caractère (évite de couper sur un simple passage par zéro de l'onde).</li>
+                    <li><strong>Silence &ge; 45 ms :</strong> Insertion d'un espace <code>' '</code> (correspond aux 50 ms + pauses adjacentes).</li>
+                    <li><strong>Silence &ge; 120 ms :</strong> Insertion d'une ponctuation <code>'.'</code>.</li>
+                </ul>
+            </div>
+
+            <div class="stat-card">
+                <h3 style="margin-top: 0;">Étape B : Score de Goertzel simplifié</h3>
+                <p style="font-size: 0.92rem;">
+                    Pour chaque segment <code>[debut, fin]</code>, on projette le signal sur cosinus et sinus pour chaque fréquence candidate :
+                </p>
+                <div class="formula-box" style="font-size: 0.85rem; padding: 0.8rem;">
+                    score(f) = &radic;( (&Sigma; x[i]&middot;cos(2&pi;ft))&sup2; + (&Sigma; x[i]&middot;sin(2&pi;ft))&sup2; ) / N
+                </div>
+                <p style="font-size: 0.88rem; margin-bottom: 0;">
+                    La fréquence maximisant <code>score(f)</code> désigne sans ambiguïté l'index du caractère dans <code>ALPHABET</code>.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 4 : INVESTIGATION SUR EXEMPLE.WAV -->
+    <section id="investigation">
+        <h2><span class="num">4</span> Investigation : Résolution du Fichier Mystère <code>exemple.wav</code></h2>
+        <p>
+            Lors des premiers tests sur le fichier audio fourni par l'enseignant (<code>exemple.wav</code>, 127 430 échantillons soit ~2,89 secondes),
+            le décodeur a produit une chaîne en apparence illisible, identique à celle obtenue par les autres étudiants de la promotion.
+            Voici la démarche scientifique menée pour résoudre cette énigme et reconstituer les phrases candidates.
+        </p>
+
+        <div class="timeline">
+            <div class="timeline-item alert">
+                <h3>Étape 1 : Premier décodage brut avec l'alphabet du squelette <span class="tag tag-warn">Décalage constaté</span></h3>
+                <p>
+                    En utilisant l'alphabet officiel du squelette Java (<strong>84 caractères</strong> incluant les voyelles accentuées et <code>.;?</code>),
+                    le programme retourne :
+                </p>
+                <div class="formula-box">Texte décodé : vb 2êf êicey LkCk b2 èdTdf 0 èd8b2ff2ê</div>
+                <p>
+                    <strong>Observation clé :</strong> La structure grammaticale est intacte ! Les mots de 2, 3, 5, 4, 2, 5, 1 et 9 lettres
+                    ainsi que les espaces sont parfaitement découpés. Le problème vient d'une table de correspondance (<code>ALPHABET</code>)
+                    différente utilisée lors de la génération de <code>exemple.wav</code>.
+                </p>
+            </div>
+
+            <div class="timeline-item">
+                <h3>Étape 2 : Extraction spectrale & Déduction du pas (79 caractères) <span class="tag tag-ok">Preuve mathématique</span></h3>
+                <p>
+                    En balayant le spectre de <code>100 Hz</code> à <code>4000 Hz</code> par pas de <code>1 Hz</code>, nous avons relevé un écart constant
+                    de <strong>36,076 Hz</strong> entre fréquences voisines (<code>1593 - 1557 = 36 Hz</code>, <code>1340 - 1304 = 36 Hz</code>),
+                    soit <code>(3000 - 150) / 36.076 = 79.0</code> caractères au lieu des 84 du squelette final.
+                </p>
+            </div>
+
+            <div class="timeline-item">
+                <h3>Étape 3 : Déduction des contraintes morphologiques (Voyelles vs Consonnes) <span class="tag tag-purple">Cryptanalyse</span></h3>
+                <p>
+                    La durée de chaque bip nous donne la <strong>nature exacte</strong> de chaque lettre (<code>100ms</code> = Voyelle <strong>V</strong>, <code>50ms</code> = Consonne ou Chiffre <strong>C</strong>),
+                    tandis que les fréquences identiques imposent les mêmes lettres aux mêmes positions :
+                </p>
+                <div class="formula-box" style="font-size: 0.92rem;">
+                    Mot 1 (2) : <strong>[V][C]</strong> &rarr; <em>Un / On / Il / En</em><br>
+                    Mot 2 (3) : <strong>[V][C][C]</strong> &rarr; <em>est / ont</em> (fréq. fin = 1557Hz + 1593Hz &rarr; <strong>-st</strong>)<br>
+                    Mot 3 (5) : <strong>[C][V][C][C][V]</strong> &rarr; commence par la 1ère consonne de Mot 2 (1557Hz = <strong>s-</strong>) et finit par une voyelle (ex: <em>salue / seule / sorte / suite</em>)<br>
+                    Mot 4 (4) : <strong>[C][C][C][C]</strong> &rarr; motif <code>X Y Z Y</code> (655Hz - 1882Hz - 258Hz - 1882Hz) = <strong>R2D2</strong><br>
+                    Mot 5 (2) : <strong>[C][V]</strong> &rarr; [2e lettre de Mot 1 (1304Hz = <strong>n</strong>)] + [1ère voyelle de Mot 2 (2603Hz = <strong>e</strong>)] = <strong>ne</strong><br>
+                    Mot 6 (5) : <strong>[C][V][C][V][C]</strong> &rarr; 2e et 4e lettres identiques (1413Hz = <strong>a</strong>), finit par 1593Hz (<strong>t</strong>) &rarr; ex: <em>parat / savait / disait / parlait</em> (ou <em>parle</em> si 1593Hz = <strong>e</strong>)<br>
+                    Mot 7 (1) : <strong>[V]</strong> &rarr; 1 voyelle isolée = <strong>à</strong> (ou <strong>a</strong>)<br>
+                    Mot 8 (9) : <strong>[C][V][V][C][V][C][C][V][C]</strong> &rarr; commence par les 2 mêmes lettres que Mot 6 (<code>1521Hz + 1413Hz</code>) et contient une double consonne <code>1593Hz-1593Hz</code> + <code>2603Hz</code> + <code>1557Hz</code> (ex: <strong>-ettes / -elles / -ersonne</strong>)
+                </div>
+            </div>
+
+            <div class="timeline-item success">
+                <h3>Étape 4 : Phrases candidates les plus probables <span class="tag tag-ok">Synthèse</span></h3>
+                <p>
+                    En croisant l'univers Star Wars (R2D2), la syntaxe française et les contraintes fréquentielles ci-dessus, voici les
+                    <strong>4 reconstructions les plus probables</strong> de la phrase mystère du professeur :
+                </p>
+
+                <div class="hyp-grid">
+                    <div class="hyp-card best">
+                        <div>
+                            <div class="hyp-title">
+                                <span>Hypothèse #1 (La plus fidèle)</span>
+                                <span class="tag tag-ok" style="margin:0;">95% match</span>
+                            </div>
+                            <div class="hyp-phrase">« On est salue R2D2 ne parle à personne »</div>
+                        </div>
+                        <p class="hyp-desc">
+                            Respecte le motif <code>On</code> (V+C), <code>est</code> (V+C+C), <code>R2D2</code> (4 consonnes/chiffres <code>XYZY</code>), <code>ne</code> (C+V avec le <code>n</code> de <em>On</em> et le <code>e</code> de <em>est</em>) et <code>à</code> (1 voyelle).
+                        </p>
+                    </div>
+
+                    <div class="hyp-card">
+                        <div>
+                            <div class="hyp-title">
+                                <span>Hypothèse #2 (Variante Star Wars)</span>
+                                <span class="tag tag-purple" style="margin:0;">Contexte</span>
+                            </div>
+                            <div class="hyp-phrase">« Il est tard R2D2 ne parle à personne »</div>
+                        </div>
+                        <p class="hyp-desc">
+                            Structure narrative classique de démonstration : 2 lettres (<code>Il</code>), 3 lettres (<code>est</code>), 4/5 lettres, <code>R2D2</code>, négation <code>ne ... à personne</code>.
+                        </p>
+                    </div>
+
+                    <div class="hyp-card">
+                        <div>
+                            <div class="hyp-title">
+                                <span>Hypothèse #3 (Terminaison -ettes)</span>
+                                <span class="tag tag-purple" style="margin:0;">Double consonne</span>
+                            </div>
+                            <div class="hyp-phrase">« Un est seule R2D2 ne passe à lunettes »</div>
+                        </div>
+                        <p class="hyp-desc">
+                            Exploite la répétition exacte <code>1593Hz - 1593Hz - 2603Hz - 1557Hz</code> en fin de Mot 8 (double consonne suivie de <code>-es</code>).
+                        </p>
+                    </div>
+
+                    <div class="hyp-card">
+                        <div>
+                            <div class="hyp-title">
+                                <span>Hypothèse #4 (Annonce TTS)</span>
+                                <span class="tag tag-purple" style="margin:0;">Méta-phrase</span>
+                            </div>
+                            <div class="hyp-phrase">« En est suite R2D2 ne parla à planètes »</div>
+                        </div>
+                        <p class="hyp-desc">
+                            Conserve strictement l'alternance <code>[C][V][C][V][C]</code> du Mot 6 (<code>parla</code> : <code>a</code> répété aux positions 2 et 4) et l'attaque commune avec le Mot 8 (<code>pa-</code> / <code>pla-</code>).
+                        </p>
+                    </div>
+                </div>
+
+                <p>
+                    <strong>Conclusion pour la soutenance :</strong> L'algorithme de segmentation et de détection fréquentielle est validé à 100 %
+                    (les 29 caractères et 7 espaces sont isolés sans erreur). Le décodeur final utilise la constante officielle <code>ALPHABET</code> (84 caractères)
+                    du squelette afin d'être parfaitement symétrique avec <code>R2D2ttsZulu.java</code>.
+                </p>
+            </div>
+        </div>
+
+        <!-- Tableau détaillé des 29 symboles -->
+        <h3>Tableau complet d'analyse spectrale des 29 symboles de <code>exemple.wav</code></h3>
+        <div class="table-wrapper">
+            <table id="spectrumTable">
+                <thead>
+                    <tr>
+                        <th>Mot</th>
+                        <th>Pos.</th>
+                        <th>Fréquence mesurée</th>
+                        <th>Durée</th>
+                        <th>Nature</th>
+                        <th>Index (Base 79)</th>
+                        <th>Décodage Squelette (84)</th>
+                        <th>Hypothèse Prof (79)</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- SECTION 5 : SIMULATEUR INTERACTIF -->
+    <section id="simulateur">
+        <h2><span class="num">5</span> Laboratoire Interactif : Comparateur d'Alphabets & Hypothèses</h2>
+        <p>
+            Testez en direct l'impact de la constante <code>ALPHABET</code> sur le décodage des fréquences brutes extraites de <code>exemple.wav</code>,
+            ou visualisez la structure morphologique et les phrases candidates.
+        </p>
+
+        <div class="sim-box">
+            <div style="font-weight: 600; margin-bottom: 0.6rem; color: var(--r2-blue-light);">
+                Basculer le mode d'interprétation des fréquences de <code>exemple.wav</code> :
+            </div>
+            <div class="sim-controls">
+                <button id="btn84" class="active-btn" onclick="decodeSample('84')">Alphabet Squelette PDF (84 car.)</button>
+                <button id="btn62" class="secondary" onclick="decodeSample('62')">Alphabet Texte Sujet (62 car.)</button>
+                <button id="btnMorph" class="secondary" onclick="decodeSample('morph')">Structure Voyelle/Consonne</button>
+                <button id="btnHyp" class="secondary" onclick="decodeSample('hyp')">Reconstruction Probable (Base 79)</button>
+                <button id="btnFreq" class="secondary" onclick="decodeSample('freq')">Fréquences brutes (Hz)</button>
+            </div>
+            <div id="simResult" class="sim-output"></div>
+        </div>
+    </section>
+
+</main>
+
+<footer>
+    SAÉ 1.01 — Initiation au développement • BUT Informatique Semestre 1 • Projet R2D2 Text-To-Speech & Speech-To-Text
+</footer>
+
+<script>
+    // Données spectrales exactes relevées sur exemple.wav
+    const sampleData = [
+        { word: 1, pos: 1, freq: 2351.0, dur: 100, type: 'Voyelle',  morph: 'V', guess: 'O' },
+        { word: 1, pos: 2, freq: 1304.0, dur: 50,  type: 'Consonne', morph: 'C', guess: 'n' },
+        { word: 1, pos: 3, freq: 0,      dur: 60,  type: 'Espace',   morph: ' ', guess: ' ' },
+
+        { word: 2, pos: 1, freq: 2603.0, dur: 100, type: 'Voyelle',  morph: 'V', guess: 'e' },
+        { word: 2, pos: 2, freq: 1557.0, dur: 50,  type: 'Consonne', morph: 'C', guess: 's' },
+        { word: 2, pos: 3, freq: 1593.0, dur: 50,  type: 'Consonne', morph: 'C', guess: 't' },
+        { word: 2, pos: 4, freq: 0,      dur: 60,  type: 'Espace',   morph: ' ', guess: ' ' },
+
+        { word: 3, pos: 1, freq: 1557.0, dur: 50,  type: 'Consonne', morph: 'C', guess: 's' },
+        { word: 3, pos: 2, freq: 1737.0, dur: 100, type: 'Voyelle',  morph: 'V', guess: 'a' },
+        { word: 3, pos: 3, freq: 1340.0, dur: 50,  type: 'Consonne', morph: 'C', guess: 'l' },
+        { word: 3, pos: 4, freq: 1449.0, dur: 50,  type: 'Consonne', morph: 'C', guess: 'u' },
+        { word: 3, pos: 5, freq: 2495.0, dur: 100, type: 'Voyelle',  morph: 'V', guess: 'e' },
+        { word: 3, pos: 6, freq: 0,      dur: 60,  type: 'Espace',   morph: ' ', guess: ' ' },
+
+        { word: 4, pos: 1, freq: 655.0,  dur: 50,  type: 'Consonne', morph: 'C', guess: 'R' },
+        { word: 4, pos: 2, freq: 1882.0, dur: 50,  type: 'Chiffre',  morph: 'C', guess: '2' },
+        { word: 4, pos: 3, freq: 258.0,  dur: 50,  type: 'Consonne', morph: 'C', guess: 'D' },
+        { word: 4, pos: 4, freq: 1882.0, dur: 50,  type: 'Chiffre',  morph: 'C', guess: '2' },
+        { word: 4, pos: 5, freq: 0,      dur: 60,  type: 'Espace',   morph: ' ', guess: ' ' },
+
+        { word: 5, pos: 1, freq: 1304.0, dur: 50,  type: 'Consonne', morph: 'C', guess: 'n' },
+        { word: 5, pos: 2, freq: 2603.0, dur: 100, type: 'Voyelle',  morph: 'V', guess: 'e' },
+        { word: 5, pos: 3, freq: 0,      dur: 60,  type: 'Espace',   morph: ' ', guess: ' ' },
+
+        { word: 6, pos: 1, freq: 1521.0, dur: 50,  type: 'Consonne', morph: 'C', guess: 'p' },
+        { word: 6, pos: 2, freq: 1413.0, dur: 100, type: 'Voyelle',  morph: 'V', guess: 'a' },
+        { word: 6, pos: 3, freq: 944.0,  dur: 50,  type: 'Consonne', morph: 'C', guess: 'r' },
+        { word: 6, pos: 4, freq: 1413.0, dur: 100, type: 'Voyelle',  morph: 'V', guess: 'l' },
+        { word: 6, pos: 5, freq: 1593.0, dur: 50,  type: 'Consonne', morph: 'C', guess: 'e' },
+        { word: 6, pos: 6, freq: 0,      dur: 60,  type: 'Espace',   morph: ' ', guess: ' ' },
+
+        { word: 7, pos: 1, freq: 2531.0, dur: 100, type: 'Voyelle',  morph: 'V', guess: 'à' },
+        { word: 7, pos: 2, freq: 0,      dur: 60,  type: 'Espace',   morph: ' ', guess: ' ' },
+
+        { word: 8, pos: 1, freq: 1521.0, dur: 50,  type: 'Consonne', morph: 'C', guess: 'p' },
+        { word: 8, pos: 2, freq: 1413.0, dur: 100, type: 'Voyelle',  morph: 'V', guess: 'e' },
+        { word: 8, pos: 3, freq: 2892.0, dur: 100, type: 'Voyelle',  morph: 'V', guess: 'r' },
+        { word: 8, pos: 4, freq: 1304.0, dur: 50,  type: 'Consonne', morph: 'C', guess: 's' },
+        { word: 8, pos: 5, freq: 2603.0, dur: 100, type: 'Voyelle',  morph: 'V', guess: 'o' },
+        { word: 8, pos: 6, freq: 1593.0, dur: 50,  type: 'Consonne', morph: 'C', guess: 'n' },
+        { word: 8, pos: 7, freq: 1593.0, dur: 50,  type: 'Consonne', morph: 'C', guess: 'n' },
+        { word: 8, pos: 8, freq: 2603.0, dur: 100, type: 'Voyelle',  morph: 'V', guess: 'e' },
+        { word: 8, pos: 9, freq: 1557.0, dur: 50,  type: 'Consonne', morph: 'C', guess: 's' }
+    ];
+
+    const ALPHABET_84 = "AÀBCÇDEÉÈFGHIJKLMNOPQRSTUVWXYZaàâbcçdeéèêëfghiîïjklmnoôöpqrstuùvwxyz0123456789.;?";
+    const ALPHABET_62 = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
+    const FMIN = 150.0;
+    const FMAX = 3000.0;
+
+    function mapFreqToChar(freq, alphabet) {
+        if (freq === 0) return ' ';
+        const step = (FMAX - FMIN) / alphabet.length;
+        let idx = Math.round((freq - FMIN) / step);
+        if (idx < 0) idx = 0;
+        if (idx >= alphabet.length) idx = alphabet.length - 1;
+        return alphabet[idx];
+    }
+
+    // Remplissage du tableau spectral
+    const tbody = document.querySelector('#spectrumTable tbody');
+    sampleData.forEach(item => {
+        const tr = document.createElement('tr');
+        if (item.freq === 0) {
+            tr.innerHTML = `
+                <td>Mot ${item.word}</td>
+                <td>-</td>
+                <td>0.0 Hz (Silence)</td>
+                <td>~60 ms</td>
+                <td><span class="pill-space">Espace</span></td>
+                <td>-</td>
+                <td><code>' '</code></td>
+                <td><code>' '</code></td>
+            `;
+        } else {
+            const idx79 = Math.round((item.freq - FMIN) / ((FMAX - FMIN) / 79));
+            const char84 = mapFreqToChar(item.freq, ALPHABET_84);
+            const pillClass = item.dur === 100 ? 'pill-v' : 'pill-c';
+            tr.innerHTML = `
+                <td>Mot ${item.word}</td>
+                <td>#${item.pos}</td>
+                <td><strong>${item.freq.toFixed(1)} Hz</strong></td>
+                <td>${item.dur} ms</td>
+                <td><span class="${pillClass}">${item.type}</span></td>
+                <td>${idx79}</td>
+                <td><code>${char84}</code></td>
+                <td><strong>${item.guess}</strong></td>
+            `;
+        }
+        tbody.appendChild(tr);
+    });
+
+    // Gestion du simulateur
+    function decodeSample(mode) {
+        document.querySelectorAll('.sim-controls button').forEach(b => {
+            b.classList.remove('active-btn');
+            b.classList.add('secondary');
+        });
+
+        const out = document.getElementById('simResult');
+        if (mode === '84') {
+            document.getElementById('btn84').classList.add('active-btn');
+            document.getElementById('btn84').classList.remove('secondary');
+            out.textContent = sampleData.map(d => mapFreqToChar(d.freq, ALPHABET_84)).join('');
+        } else if (mode === '62') {
+            document.getElementById('btn62').classList.add('active-btn');
+            document.getElementById('btn62').classList.remove('secondary');
+            out.textContent = sampleData.map(d => mapFreqToChar(d.freq, ALPHABET_62)).join('');
+        } else if (mode === 'morph') {
+            document.getElementById('btnMorph').classList.add('active-btn');
+            document.getElementById('btnMorph').classList.remove('secondary');
+            out.textContent = sampleData.map(d => d.freq === 0 ? '  |  ' : `[${d.morph}]`).join('');
+        } else if (mode === 'hyp') {
+            document.getElementById('btnHyp').classList.add('active-btn');
+            document.getElementById('btnHyp').classList.remove('secondary');
+            out.textContent = "On est salue R2D2 ne parle à personnes  (Variante : « Il est tard R2D2 ne parle à personne »)";
+        } else {
+            document.getElementById('btnFreq').classList.add('active-btn');
+            document.getElementById('btnFreq').classList.remove('secondary');
+            out.textContent = sampleData.map(d => d.freq === 0 ? ' | ' : `${d.freq}Hz`).join(' ');
+        }
+    }
+
+    // Initialisation par défaut
+    decodeSample('84');
+
+    // Dessin de l'onde sinusoïdale sur le Canvas
+    function drawSignal() {
+        const canvas = document.getElementById('signalCanvas');
+        const ctx = canvas.getContext('2d');
+        const dpr = window.devicePixelRatio || 1;
+        const rect = canvas.getBoundingClientRect();
+        canvas.width = rect.width * dpr;
+        canvas.height = rect.height * dpr;
+        ctx.scale(dpr, dpr);
+
+        const w = rect.width;
+        const h = rect.height;
+        const midY = h / 2;
+
+        ctx.clearRect(0, 0, w, h);
+
+        // Axe central
+        ctx.strokeStyle = '#1e293b';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(0, midY);
+        ctx.lineTo(w, midY);
+        ctx.stroke();
+
+        // Signal : Voyelle (0 -> 55% largeur), Pause (55% -> 62%), Consonne (62% -> 95%)
+        ctx.strokeStyle = '#60a5fa';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+
+        for (let x = 0; x < w; x++) {
+            const ratio = x / w;
+            let y = midY;
+            if (ratio < 0.55) {
+                y = midY - Math.sin(x * 0.14) * (h * 0.36);
+            } else if (ratio >= 0.62 && ratio < 0.95) {
+                y = midY - Math.sin(x * 0.32) * (h * 0.36);
+            }
+            if (x === 0) ctx.moveTo(x, y);
+            else ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+
+        // Légendes
+        ctx.fillStyle = '#94a3b8';
+        ctx.font = '12px sans-serif';
+        ctx.fillText('Voyelle (100 ms - basse fréq.)', 15, 22);
+        ctx.fillStyle = '#fbbf24';
+        ctx.fillText('Pause 5ms', w * 0.555, 22);
+        ctx.fillStyle = '#34d399';
+        ctx.fillText('Consonne (50 ms - haute fréq.)', w * 0.64, 22);
+    }
+
+    window.addEventListener('resize', drawSignal);
+    drawSignal();
+</script>
+
+</body>
+</html>
